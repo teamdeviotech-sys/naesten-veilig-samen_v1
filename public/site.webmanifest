@@ -1,0 +1,24 @@
+{
+  "name": "Naesten",
+  "short_name": "Naesten",
+  "description": "Jouw digitale kluis voor belangrijke gegevens",
+  "lang": "nl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F2",
+  "theme_color": "#102F28",
+  "icons": [
+    {
+      "src": "/images/og/naesten-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

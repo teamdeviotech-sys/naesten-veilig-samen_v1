@@ -1,0 +1,407 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-forest: var(--forest);
+  --color-forest-soft: var(--forest-soft);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-clay: var(--clay);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-charcoal: var(--charcoal);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+}
+
+:root {
+  /* Brand palette (source hex values live in src/config/site.ts → brandColors) */
+  --radius: 0.5rem;
+  /* Layout and motion tokens shared by every page */
+  --container-max: 84rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 700ms;
+  --forest: oklch(0.279 0.039 176.3); /* deep forest #102F28 */
+  --forest-soft: oklch(0.408 0.057 173.2); /* primary green #245447 */
+  --sage: oklch(0.921 0.021 147.6);
+  --sage-deep: oklch(0.839 0.039 149.9);
+  --ivory: oklch(0.979 0.008 91.5);
+  --sand: oklch(0.946 0.014 88.7);
+  --clay: oklch(0.893 0.033 74.8);
+  --gold: oklch(0.809 0.078 77.9);
+  --gold-deep: oklch(0.490 0.083 78.4);
+  --charcoal: oklch(0.246 0.020 168.8);
+
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: oklch(1.000 0.000 89.9);
+  --card-foreground: var(--charcoal);
+  --popover: oklch(1.000 0.000 89.9);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--forest-soft);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--sage);
+  --secondary-foreground: var(--forest);
+  --muted: var(--sand);
+  --muted-foreground: oklch(0.466 0.027 175.7);
+  --accent: var(--gold);
+  --accent-foreground: var(--charcoal);
+  --destructive: oklch(0.501 0.178 28.7);
+  --destructive-foreground: oklch(1.000 0.000 89.9);
+  --border: oklch(0.900 0.017 91.6);
+  --input: oklch(0.900 0.017 91.6);
+  --ring: var(--forest);
+  --chart-1: var(--forest);
+  --chart-2: var(--gold);
+  --chart-3: var(--sage-deep);
+  --chart-4: var(--forest-soft);
+  --chart-5: var(--clay);
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--charcoal);
+  --sidebar-primary: var(--forest);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--sage);
+  --sidebar-accent-foreground: var(--forest);
+  --sidebar-border: oklch(0.900 0.017 91.6);
+  --sidebar-ring: var(--forest);
+
+  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--charcoal) 6%, transparent),
+    0 12px 32px -16px color-mix(in oklab, var(--charcoal) 22%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in oklab, var(--charcoal) 6%, transparent),
+    0 30px 60px -28px color-mix(in oklab, var(--charcoal) 38%, transparent);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-size: 106.25%; /* 17px body for comfortable reading */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--gold-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background-color: var(--gold);
+    color: var(--charcoal);
+  }
+}
+
+/* Editorial serif accent used for single emotional words inside headings. */
+@utility serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: -0.01em;
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Let a block run past the container gutter to the viewport edge. */
+@utility bleed-x {
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+@utility bleed-right {
+  margin-right: calc(-1 * max(var(--gutter), calc((100vw - var(--container-max)) / 2 + var(--gutter))));
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+@utility display-xl {
+  font-size: clamp(2.7rem, 7.2vw, 6.1rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+/* Section and page headings: the hero's editorial serif, one step smaller. */
+@utility display-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 5.1vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.018em;
+
+  & .serif-accent {
+    font-size: 1em;
+    letter-spacing: inherit;
+  }
+}
+
+@utility display-md {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* Large serif line for the emotional statements between sections. */
+@utility statement {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6.6vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility float-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* Moving between pages: a short fade, opacity only so sticky and fixed parts keep their place. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A connection line that draws itself once (the path carries pathLength="1"). */
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.line-draw {
+  animation: line-draw 800ms var(--ease-soft) both;
+}
+
+.page-enter {
+  animation: page-enter 320ms var(--ease-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Scroll reveals are server-rendered in their hidden start state; never leave them hidden. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The readiness check prints only the personal checklist (body class set while printing). */
+@media print {
+  body.printing-checklist * {
+    visibility: hidden;
+  }
+  body.printing-checklist .print-area,
+  body.printing-checklist .print-area * {
+    visibility: visible;
+  }
+  body.printing-checklist .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    padding: 2rem;
+    color: #000;
+    background: #fff;
+  }
+}
+
+.article-title {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}

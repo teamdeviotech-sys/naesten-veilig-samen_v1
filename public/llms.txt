@@ -1,0 +1,10 @@
+# Naesten — marketingwebsite (informatie)
+
+> Digitale kluis voor belangrijke gegevens. Deze site is informatief; registratie en kluis staan op aparte diensten.
+
+- Homepage: /
+- Prijzen: /prijzen
+- Contact: /contact
+- Kennisbank: /kennisbank
+
+Contact: contact@naesten.nl
